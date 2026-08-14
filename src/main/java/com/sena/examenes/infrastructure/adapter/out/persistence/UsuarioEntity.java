@@ -1,10 +1,10 @@
 package com.sena.examenes.infrastructure.adapter.out.persistence;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
+import java.util.HashSet;
+import java.util.Set;
+
+
 @Entity
 @Table(name = "usuarios")
 public class UsuarioEntity {
@@ -30,4 +30,16 @@ public class UsuarioEntity {
     public String getUsername() { return username; }
     public String getEmail() { return email; }
     public boolean isActivo() { return activo; }
+
+    // Agregar dentro de UsuarioEntity.java (import Set, HashSet,
+// ManyToMany, JoinTable, JoinColumn arriba del archivo):
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "usuario_rol",
+            joinColumns = @JoinColumn(name = "usuario_id"),
+            inverseJoinColumns = @JoinColumn(name = "rol_id")
+    )
+    private Set<RolEntity> roles = new HashSet<>();
+    public Set<RolEntity> getRoles() { return roles; }
+    public void setRoles(Set<RolEntity> roles) { this.roles = roles; }
 }

@@ -6,6 +6,7 @@ import java.util.Optional;
 
 public interface UsuarioUseCase {
     Usuario registrar(String username, String email);
+    Usuario asignarRol(String username, String nombreRol);
     Optional<Usuario> buscarPorUsername(String username);
     List<Usuario> listarActivos();
 }

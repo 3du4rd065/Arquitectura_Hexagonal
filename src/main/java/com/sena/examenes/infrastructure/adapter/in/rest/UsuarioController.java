@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import java.util.NoSuchElementException;
 @RestController
 @RequestMapping("/api/usuarios")
 public class UsuarioController {
@@ -41,4 +42,19 @@ public class UsuarioController {
     public ResponseEntity<String> manejarDatosInvalidos(IllegalArgumentException e) {
         return ResponseEntity.badRequest().body(e.getMessage());
     }
+    // Agregar dentro de UsuarioController.java (misma clase), y el
+    // import java.util.NoSuchElementException; arriba del archivo:
+    @PostMapping("/{username}/roles/{nombreRol}")
+    public ResponseEntity<UsuarioResponse> asignarRol(
+            @PathVariable String username,
+            @PathVariable String nombreRol) {
+        Usuario usuario = usuarioUseCase.asignarRol(username, nombreRol);
+        return ResponseEntity.ok(UsuarioResponse.desde(usuario));
+    }
+    @ExceptionHandler(NoSuchElementException.class)
+    public ResponseEntity<String> manejarNoEncontrado(
+            NoSuchElementException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+
 }
