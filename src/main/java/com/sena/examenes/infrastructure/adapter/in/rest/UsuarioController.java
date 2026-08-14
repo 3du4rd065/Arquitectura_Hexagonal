@@ -16,8 +16,10 @@ public class UsuarioController {
     @PostMapping
     public ResponseEntity<UsuarioResponse> registrar(
             @RequestBody UsuarioRequest request) {
+        // Agregamos request.password() como tercer parámetro
         Usuario usuario = usuarioUseCase.registrar(
-                request.username(), request.email());
+                request.username(), request.email(), request.password());
+
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(UsuarioResponse.desde(usuario));
     }
