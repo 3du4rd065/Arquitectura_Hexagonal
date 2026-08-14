@@ -2,6 +2,7 @@ spring:
   application: 
     name: examenes-app
   datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/examenes_app
     username: root
     password:
@@ -13,3 +14,4 @@ spring:
     properties:
       hibernate:
         format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect

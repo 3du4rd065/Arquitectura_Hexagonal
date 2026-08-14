@@ -1,4 +1,4 @@
-package com.sena.examenes;
+/*package com.sena.examenes;
 
 import com.sena.examenes.application.port.in.UsuarioUseCase;
 import com.sena.examenes.application.service.UsuarioService;
@@ -21,4 +21,4 @@ public class MainUsuarios {
         int totalActivos = usuarioUseCase.listarActivos().size();
         System.out.println("Usuarios activos: " + totalActivos);
     }
-}
+}*/

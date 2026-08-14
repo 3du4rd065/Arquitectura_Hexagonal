@@ -4,6 +4,7 @@ import com.sena.examenes.domain.model.Usuario;
 import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
+
 @Repository
 public class UsuarioRepositoryAdapter implements UsuarioRepositoryPort {
     private final UsuarioJpaRepository jpaRepository;

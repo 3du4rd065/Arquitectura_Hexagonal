@@ -1,0 +1,34 @@
+### Variables globales
+@host = http://localhost:8080/api/usuarios
+
+### 1. Registrar un usuario exitosamente
+POST {{host}}
+Content-Type: application/json
+
+{
+  "username": "cbarrientos",
+  "email": "cbarrientos@sena.edu.co"
+}
+
+###
+
+### 2. Probar validación de Username Duplicado (Debe fallar / retornar error)
+POST {{host}}
+Content-Type: application/json
+
+{
+  "username": "cbarrientos",
+  "email": "otro@sena.edu.co"
+}
+
+###
+
+### 3. Listar todos los usuarios
+GET {{host}}
+Accept: application/json
+
+###
+
+### 4. Consultar usuario por ID (si implementaste el endpoint GET /{id})
+GET {{host}}/1
+Accept: application/json
